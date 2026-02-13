@@ -1,0 +1,112 @@
+/* Configurações Gerais */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff5f5, #ffd1d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 98%; /* Aumentei um pouco a largura útil */
+    max-width: 1400px;
+    padding: 10px;
+    z-index: 2;
+}
+
+/* Caixa de Mensagem - Agora mais compacta */
+.message-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px; /* Reduzi o padding vertical */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 20px; /* Reduzi a distância para as fotos */
+    border: 1px solid #ffccd5;
+    display: inline-block; /* Ajusta ao tamanho do texto */
+}
+
+h1 {
+    color: #e63946;
+    margin: 0 0 5px 0;
+    font-size: 1.5rem; /* Título um pouco menor */
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #444;
+    margin: 5px 0;
+}
+
+.highlight {
+    color: #e63946;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Galeria de Fotos - Ajustada para caberem juntas */
+.photo-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px; /* Espaço menor entre as fotos */
+    flex-wrap: nowrap; /* Tenta manter na mesma linha */
+    min-height: 300px;
+    margin-bottom: 25px;
+    perspective: 1000px;
+}
+
+/* Estilo Polaroid - Tamanho Reduzido */
+.photo-card {
+    background: white;
+    padding: 8px 8px 20px 8px; /* Padding interno menor */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+    backface-visibility: hidden;
+    flex-shrink: 0; /* Impede que as fotos esmaguem */
+}
+
+.photo-card img {
+    width: 160px; /* Reduzido de 250px para 160px */
+    height: 200px; /* Proporção mantida */
+    object-fit: cover;
+    display: block;
+    border: 1px solid #f9f9f9;
+}
+
+/* Efeito de Troca */
+.flipping {
+    transform: rotateY(90deg) scale(1.05) !important;
+    opacity: 0;
+}
+
+/* Botão de Interação */
+button {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #d62839;
+    transform: translateY(-2px);
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 900px) {
+    .photo-display {
+        flex-wrap: wrap; /* No celular elas voltam a quebrar linha */
+    }
+}
